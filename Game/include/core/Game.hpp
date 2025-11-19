@@ -1,7 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
 #include "Level.hpp"
-#include "AssetManager.hpp"
+#include "utils/AssetManager.hpp"
+#include "Collision.hpp"
 
 class Game {
 public:
@@ -22,7 +23,7 @@ public:
                     m_window.close();
                 }
 
-                m_level->handleEvents(*event);
+                m_level->handleEvent(*event);
             }
 
             float dt = clock.restart().asSeconds();
@@ -39,6 +40,5 @@ private:
 
 private:
     sf::RenderWindow m_window;
-
     std::unique_ptr<Level> m_level;
 };
