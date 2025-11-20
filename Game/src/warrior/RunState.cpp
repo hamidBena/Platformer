@@ -2,22 +2,29 @@
 #include "characters/warriorState/RunState.hpp"
 
 // transition states
-#include "characters/warriorState/Attack1State.hpp"
-#include "characters/warriorState/FallState.hpp"
-#include "characters/warriorState/JumpState.hpp"
+// neutral states
 #include "characters/warriorState/IdleState.hpp"
+#include "characters/warriorState/JumpState.hpp"
+#include "characters/warriorState/FallState.hpp"
+
+// attack states
+#include "characters/warriorState/Attack1State.hpp"
+
+// hit states
+#include "characters/warriorState/HitState.hpp"
+#include "characters/warriorState/DeathState.hpp"
 
 #include "characters/Warrior.hpp"
 
 void RunState::handleInput(Entity& entity) {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)){
-        entity.m_velocity.x = -100.f;
+        entity.m_velocity.x = -150.f;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
-        entity.m_velocity.x = 100.f;
+        entity.m_velocity.x = 150.f;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)){
-        entity.m_velocity.y = -entity.gravity;
+        entity.m_velocity.y = -entity.gravity * 1.1f;
     }
 }
 
@@ -32,7 +39,9 @@ void RunState::handleEvent(Entity& entity, const sf::Event& event) {
 void RunState::update(Entity& entity, const float& dt) {
     EntityState::update(entity, dt);
 
-    if(entity.isFalling) entity.changeState<FallState>(std::make_unique<FallState>());
-    if(entity.isJumping) entity.changeState<JumpState>(std::make_unique<JumpState>());
-    if(!entity.isMoving) entity.changeState<IdleState>(std::make_unique<IdleState>());
+    if(entity.isFalling) {entity.changeState<FallState>(std::make_unique<FallState>()); return;}
+    if(entity.isHit) {entity.changeState<HitState>(std::make_unique<HitState>()); return;}
+    if(entity.isDead) {entity.changeState<DeathState>(std::make_unique<DeathState>()); return;}
+    if(entity.isJumping) {entity.changeState<JumpState>(std::make_unique<JumpState>()); return;}
+    if(!entity.isMoving) {entity.changeState<IdleState>(std::make_unique<IdleState>()); return;}
 }

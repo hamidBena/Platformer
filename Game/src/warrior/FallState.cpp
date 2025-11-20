@@ -2,8 +2,14 @@
 #include "characters/warriorState/FallState.hpp"
 
 // transition states
+// neutral states
 #include "characters/warriorState/IdleState.hpp"
+
+// attack states
 #include "characters/warriorState/Attack1State.hpp"
+
+// hit states
+#include "characters/warriorState/HitState.hpp"
 
 #include "characters/Warrior.hpp"
 
@@ -27,5 +33,7 @@ void FallState::handleEvent(Entity& entity, const sf::Event& event) {
 void FallState::update(Entity& entity, const float& dt) {
     EntityState::update(entity, dt);
 
-    if(entity.isGrounded) entity.changeState<IdleState>(std::make_unique<IdleState>());
+    if(entity.isHit) {entity.changeState<HitState>(std::make_unique<HitState>()); return;}
+    if(entity.isGrounded) {entity.changeState<IdleState>(std::make_unique<IdleState>()); return;}
+
 }

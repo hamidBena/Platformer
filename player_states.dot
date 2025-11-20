@@ -1,0 +1,42 @@
+digraph PlayerState {
+    // --- Graph Attributes ---
+    layout=neato;
+    model=shortpath;
+    overlap=scale;
+    splines=true;
+    sep="+0.5";
+    bgcolor="transparent";
+    fontname="Helvetica";
+    label="Warrior State Machine";
+    fontcolor="#eeeeee";
+    fontsize=20;
+
+    // --- Node Defaults ---
+    node [shape=box, style="filled,rounded", fontname="Helvetica", color="#999999", fontcolor="#eeeeee"];
+
+    // --- Edge Defaults ---
+    edge [fontname="Helvetica", color="#777777", arrowhead=vee, arrowsize=0.8, len=2.5];
+
+    // --- Node Definitions & Styling ---
+    node [fillcolor="#1c3a4f"]; // Dark Blue for neutral/movement states
+    idle; run; jump; fall;
+
+    node [fillcolor="#5f2a2a"]; // Dark Red for attack states
+    attack1; attack2; attack3;
+
+    node [fillcolor="#444444"]; // Dark Grey for impact states
+    getHit;
+    
+    node [fillcolor="#222222", color="#ff6666"]; // Black for terminal states, with a red border
+    death;
+
+    // --- Transitions (Edges) ---
+    idle -> {run; jump; fall; attack1; getHit;}
+    run -> {idle; jump; fall; attack1;}
+    fall -> {idle; attack1;}
+    jump -> {idle; attack1;}
+    getHit -> {idle; death;}
+    attack1 -> {idle; attack2;}
+    attack2 -> {idle; attack3;}
+    attack3 -> idle;
+}

@@ -29,6 +29,8 @@ public:
         if(m_velocity.x < 0.f) direction = true;
         if(m_velocity.x > 0.f) direction = false;
 
+        if(health <= 0) isDead = true;
+
         handleInput();
         m_velocity += m_acceleration * dt;
         m_position += m_velocity * dt;
@@ -60,6 +62,7 @@ public:
         m_state->onExit();
         m_state = std::move(newState);
         m_state->onEnter();
+        m_state->update(*this, 0.f);
     }
 
 public:
@@ -78,12 +81,18 @@ public:
     const float drag = 0.5f;
     static constexpr float gravity = 300.0f;
 
+    //stats
+    float health = 100.f;
+    bool isDead = false;
+    bool isHit = false;
+
 protected:
     void resetState() {
         isGrounded = false;
         isFalling = false;
         isJumping = false;
         isMoving = false;
+        isDead = false;
     }
 
 };

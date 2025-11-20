@@ -2,8 +2,15 @@
 #include "characters/warriorState/Attack1State.hpp"
 
 // transition states
-#include "characters/warriorState/Attack2State.hpp"
+// neutral states
 #include "characters/warriorState/IdleState.hpp"
+
+// attack states
+#include "characters/warriorState/Attack2State.hpp"
+
+// hit states
+#include "characters/warriorState/HitState.hpp"
+
 
 #include "characters/Warrior.hpp"
 
@@ -22,7 +29,11 @@ void Attack1State::update(Entity& entity, const float& dt) {
     EntityState::update(entity, dt);
 
     if(animation.isFinished() && (timer >= 0.5f || transitionASAP)){
-        if(nextAttack) entity.changeState<Attack2State>(std::make_unique<Attack2State>());
-        else           entity.changeState<IdleState>(std::make_unique<IdleState>()); 
+
+        if(entity.isHit) {entity.changeState<HitState>(std::make_unique<HitState>()); return;}
+        if(nextAttack) {entity.changeState<Attack2State>(std::make_unique<Attack2State>()); return;}
+
+        entity.changeState<IdleState>(std::make_unique<IdleState>());
+        
     }
 }

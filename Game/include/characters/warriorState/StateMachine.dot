@@ -1,0 +1,76 @@
+digraph PlayerState {
+    // --- Graph Attributes ---
+    layout=neato;
+    model=shortpath;
+    overlap=scale;
+    splines=true;
+
+    // Spacing controls
+    nodesep=1.0;
+    ranksep=1.2;
+    sep="+1.0";
+    esep="+1.0";
+    K=2.0;
+
+    bgcolor="transparent";
+    fontname="Helvetica";
+    label="Warrior State Machine";
+    fontcolor="#eeeeee";
+    fontsize=20;
+
+    // --- Node Defaults ---
+    node [shape=box, style="filled,rounded", fontname="Helvetica", color="#999999", fontcolor="#eeeeee"];
+
+    // --- Edge Defaults ---
+    edge [fontname="Helvetica", color="#777777", arrowhead=vee, arrowsize=0.8, len=2.5];
+
+    // --- Node Definitions & Styling ---
+    node [fillcolor="#1c3a4f"]; // Dark Blue for neutral/movement states
+    idle; run; jump; fall;
+
+    node [fillcolor="#5f2a2a"]; // Dark Red for attack states
+    attack1; attack2; attack3;
+
+    node [fillcolor="#444444"]; // Dark Grey for impact states
+    getHit;
+    
+    node [fillcolor="#222222", color="#ff6666"]; // Black for terminal states, with a red border
+    death;
+
+    // --- Ranks ---
+    { rank=same; idle; }
+    { rank=same; run; jump; fall; }
+    { rank=same; attack1; attack2; attack3; }
+    { rank=same; getHit; }
+    { rank=same; death; }
+
+
+    // --- Transitions ---
+    idle    -> {       run; jump; fall; attack1; getHit; death; }   [color="#66ccff"]
+    run     -> { idle;      jump; fall; attack1; getHit; death; }   [color="#006699ff"]
+    fall    -> { idle;                  attack1; getHit;        }   [color="#006699ff"]
+    jump    -> { idle;            fall; attack1; getHit;        }   [color="#006699ff"]
+    getHit  -> { idle;                                   death; }   [color="#fcfcfcff"]
+    attack1 -> { idle;                  attack2; getHit;        }   [color="#950000ff"]
+    attack2 -> { idle;                  attack3; getHit;        }   [color="#950000ff"]
+    attack3 -> { idle;                           getHit;        }   [color="#950000ff"]
+
+
+    // --- Positioned Nodes ---
+    idle     [pos="1,0!"];
+    run      [pos="-1,0!"];
+
+    // Movement row (above idle)
+    jump     [pos="-1,2!"];
+    fall     [pos="1,2!"];
+
+    // Attack chain (below idle)
+    attack1  [pos="-2,-3!"];
+    attack2  [pos="0,-4!"];
+    attack3  [pos="2,-3!"];
+
+    // Impact + terminal states (bottom row)
+    getHit   [pos="-1,-2!"];
+    death    [pos="1,-2!"];
+
+}       

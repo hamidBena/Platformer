@@ -2,9 +2,15 @@
 #include "characters/warriorState/JumpState.hpp"
 
 // transition states
-#include "characters/warriorState/FallState.hpp"
+// neutral states
 #include "characters/warriorState/IdleState.hpp"
+#include "characters/warriorState/FallState.hpp"
+
+// attack states
 #include "characters/warriorState/Attack1State.hpp"
+
+// hit states
+#include "characters/warriorState/HitState.hpp"
 
 #include "characters/Warrior.hpp"
 
@@ -28,7 +34,8 @@ void JumpState::handleEvent(Entity& entity, const sf::Event& event) {
 void JumpState::update(Entity& entity, const float& dt) {
     EntityState::update(entity, dt);
 
-    if(entity.isFalling) entity.changeState<FallState>(std::make_unique<FallState>());
-    if(entity.isGrounded) entity.changeState<IdleState>(std::make_unique<IdleState>());
+    if(entity.isHit) {entity.changeState<HitState>(std::make_unique<HitState>()); return;}
+    if(entity.isFalling) {entity.changeState<FallState>(std::make_unique<FallState>()); return;}
+    if(entity.isGrounded) {entity.changeState<IdleState>(std::make_unique<IdleState>()); return;}
 
 }

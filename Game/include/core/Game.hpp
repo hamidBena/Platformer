@@ -8,7 +8,7 @@ class Game {
 public:
     Game() 
     : m_window(sf::VideoMode({1800, 1200}), "Platformer Game") {
-        m_window.setFramerateLimit(60);
+        m_window.setFramerateLimit(180);
         m_level = std::make_unique<Level>();
     }
 
@@ -34,9 +34,6 @@ public:
             m_window.display();
         }
     }
-
-private:
-
 
 private:
     sf::RenderWindow m_window;
