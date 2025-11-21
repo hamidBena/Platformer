@@ -31,6 +31,8 @@ public:
 
         if(health <= 0) isDead = true;
 
+        walkingSpeedDt = walkingSpeed * dt;
+
         handleInput();
         m_velocity += m_acceleration * dt;
         m_position += m_velocity * dt;
@@ -47,6 +49,9 @@ public:
         m_collider.m_collider.position = m_position;
 
         if(m_state) m_state->update(*this, dt);
+
+        dashCounter += dt;
+        if(dashCounter >= dashCooldown) canDash = true;
     }
 
     virtual void handleEvent(const sf::Event& event) {m_state->handleEvent(*this, event);}
@@ -55,6 +60,15 @@ public:
     virtual void render(sf::RenderTarget& target) {
         m_state->render(target, m_position);
         //m_collider.render(target);
+    }
+
+    virtual void dash(){
+        if(canDash){
+            if(direction) m_velocity -= {dashPower, 0.f};
+            else          m_velocity += {dashPower, 0.f};
+            dashCounter = 0.f;
+            canDash = false;
+        }
     }
 
     template <typename T>
@@ -78,8 +92,18 @@ public:
     bool direction = false; //true for left
     std::unique_ptr<EntityState> m_state;
 
+    bool canDash = true;
+    float dashCooldown = 3.f;
+    float dashCounter = 0.f;
+    float dashPower = 1300.f;  // constant 1000 do not change
+
     const float drag = 0.5f;
-    static constexpr float gravity = 300.0f;
+    float gravity = 300.0f;
+    float jumpPower = gravity * 0.9f;
+    float walkingSpeed = 800.f;
+
+    //walking speed multiplied by dt (only use this for movements inside handleInput as it doesnt have a dt agrument)
+    float walkingSpeedDt;
 
     //stats
     float health = 100.f;

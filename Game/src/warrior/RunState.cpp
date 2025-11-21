@@ -18,13 +18,16 @@
 
 void RunState::handleInput(Entity& entity) {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)){
-        entity.m_velocity.x = -150.f;
+        entity.m_velocity.x -= entity.walkingSpeedDt * 1.5;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
-        entity.m_velocity.x = 150.f;
+        entity.m_velocity.x += entity.walkingSpeedDt * 1.5;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)){
-        entity.m_velocity.y = -entity.gravity * 1.1f;
+        entity.m_velocity.y = -entity.jumpPower * 1.1f;
+    }
+    if(sf::Mouse::isButtonPressed(sf::Mouse::Button::Right)){
+        entity.dash();
     }
 }
 

@@ -15,10 +15,13 @@
 
 void FallState::handleInput(Entity& entity) {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)){
-        entity.m_velocity.x = -100.f;
+        entity.m_velocity.x -= entity.walkingSpeedDt;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
-        entity.m_velocity.x = 100.f;
+        entity.m_velocity.x += entity.walkingSpeedDt;
+    }
+    if(sf::Mouse::isButtonPressed(sf::Mouse::Button::Right)){
+        entity.dash();
     }
 }
 

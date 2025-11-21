@@ -37,11 +37,6 @@ public:
         sf::Sprite ground(*AssetManager::get().get<sf::Texture>(m_groundTexture));
         sf::Sprite BG(*AssetManager::get().get<sf::Texture>(m_BGTexture));
 
-        BG.move({-tileSize, tileSize * 7});
-        ground.move({tileSize * 0, tileSize * 0});
-        static const float scale = 1.25;
-        ground.setScale({scale, scale});
-
         target.draw(BG);
         target.draw(ground);
         //for(auto& collider : m_colliders){

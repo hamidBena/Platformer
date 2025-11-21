@@ -12,7 +12,7 @@
 class Level {
 public:
     Level() : m_map(m_collisionHandler) {
-        m_map.loadMap("data/Map1.json");
+        m_map.loadMap("data/Map2.json");
 
         m_player = std::make_unique<Warrior>(sf::FloatRect({500,500}, sf::Vector2f(30.f, 40.f)), m_collisionHandler);
         m_camera.bindPosition(m_player->m_position);

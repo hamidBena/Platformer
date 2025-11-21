@@ -20,17 +20,20 @@
 
 void IdleState::handleInput(Entity& entity) {
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Q)){
-        entity.m_velocity.x = -100.f;
+        entity.m_velocity.x -= entity.walkingSpeedDt;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
-        entity.m_velocity.x = 100.f;
+        entity.m_velocity.x += entity.walkingSpeedDt;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::F)){   // just for testing 
         entity.isHit = true;
         entity.health -= 40.f;
     }
     if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)){
-        entity.m_velocity.y = -entity.gravity * 0.9f;
+        entity.m_velocity.y = -entity.jumpPower;
+    }
+    if(sf::Mouse::isButtonPressed(sf::Mouse::Button::Right)){
+        entity.dash();
     }
 }
 
